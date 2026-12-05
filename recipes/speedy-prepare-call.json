@@ -1,0 +1,21 @@
+{
+  "name": "speedy-prepare-call",
+  "description": "Open Speedy, search for the approved company, type the approved reason, read the screen, and stop. Never types an ID or phone number. Never taps Call now, schedule-confirm, or any submit control. The user finishes personal details on the phone.",
+  "package": "com.speedy.mobile",
+  "risk": "medium: the screen may show personal fields. Speedy terms (11/10/26) say the service is for personal use only and forbid additional automatic use and integrating the service into external systems without written permission. Queue this only after the user approved the company and reason in chat, on their own device, and after they accepted that risk. Keep the webhook private.",
+  "unverified": "Button and field texts are guesses from the Play Store and website copy. The app has not been run in this project. Confirm every label with read_screen before relying on a tap. If labels do not match, stop.",
+  "steps": [
+    { "action": "open_app", "package": "com.speedy.mobile", "settle_ms": 4000 },
+    { "action": "read_screen" },
+    { "action": "tap", "text": "חיפוש", "optional": true },
+    { "action": "tap", "text": "Search", "optional": true },
+    { "action": "type", "value": "{{company}}" },
+    { "action": "wait", "ms": 2000 },
+    { "action": "tap", "text": "{{company}}" },
+    { "action": "wait", "ms": 2000 },
+    { "action": "type", "value": "{{reason}}" },
+    { "action": "wait", "ms": 1000 },
+    { "action": "read_screen" },
+    { "action": "home" }
+  ]
+}

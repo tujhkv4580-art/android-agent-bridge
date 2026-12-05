@@ -1,0 +1,16 @@
+{
+  "name": "speedy-start-call",
+  "description": "Only after speedy-prepare-call, after the user typed their own phone and ID in the app, and after a second yes in chat. Taps the start or schedule-confirm control with on-phone Approve. No answer within 5 minutes is a deny.",
+  "package": "com.speedy.mobile",
+  "risk": "high: starts a real call to a customer-service center and sends the form to Speedy. Speedy terms (11/10/26) forbid additional automatic use and integrating the service into external systems without written permission. Never queue this without explicit chat approval of the company, reason, callback number and timing.",
+  "unverified": "Start-button texts are taken from the Play Store description (התקשר עכשיו / Call Now) and may differ in the current app or on a schedule screen. Confirm with read_screen. Do not retry a failed start tap.",
+  "steps": [
+    { "action": "open_app", "package": "com.speedy.mobile", "settle_ms": 2000 },
+    { "action": "read_screen" },
+    { "action": "tap", "text": "התקשר עכשיו", "confirm": true, "reason": "Start the Speedy call to {{company}} now / להתחיל עכשיו שיחה בספידי אל {{company}}", "optional": true },
+    { "action": "tap", "text": "Call Now", "confirm": true, "reason": "Start the Speedy call to {{company}} now / להתחיל עכשיו שיחה בספידי אל {{company}}", "optional": true },
+    { "action": "tap", "text": "{{start_button_text}}", "confirm": true, "reason": "Start or schedule the Speedy call to {{company}} / להתחיל או לתזמן שיחה בספידי אל {{company}}", "optional": true },
+    { "action": "wait", "ms": 3000 },
+    { "action": "read_texts" }
+  ]
+}

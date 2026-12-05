@@ -32,6 +32,8 @@ flowchart LR
    - [`aliexpress-daily-coins.json`](recipes/aliexpress-daily-coins.json): a daily check-in that never buys or redeems.
    - [`maccabi-earlier-appointment-check.json`](recipes/maccabi-earlier-appointment-check.json): **look only**, so the bot can ask you in chat.
    - [`maccabi-swap-appointment.json`](recipes/maccabi-swap-appointment.json): runs only after you approve in chat, and needs a second Approve on the phone.
+   - [`speedy-prepare-call.json`](recipes/speedy-prepare-call.json): opens Speedy (ספידי), types the approved company and reason, and **stops**. It never types an ID and never starts the call.
+   - [`speedy-start-call.json`](recipes/speedy-start-call.json): taps start only after a second chat yes, and needs on-phone Approve. Speedy terms may forbid extra automation; see the skill notes.
 
    The bot fills in `{{placeholders}}` before it queues a recipe.
 
@@ -102,5 +104,5 @@ MIT.
 - **פעולות במסך:** דרך מצב נגישות, הסוכן יכול לקרוא את המסך וללחוץ, להקליד ולגלול. זה עובד רק באפליקציות שאישרת.
 - **אישור בטלפון:** כל פעולה שמשנה משהו (קביעה, ביטול, תשלום, שליחה) מחכה ללחיצה שלך על "אשר" בהתראה בטלפון.
 - **כיבוי מלא:** מתג כיבוי עוצר הכל.
-- **מתכונים:** יש מתכונים לדוגמה: איסוף מטבעות יומי באלי אקספרס, ובדיקת תור מוקדם במכבי (רק צפייה, ואז הבוט שואל אותך).
+- **מתכונים:** יש מתכונים לדוגמה: איסוף מטבעות יומי באלי אקספרס, בדיקת תור מוקדם במכבי (רק צפייה, ואז הבוט שואל אותך), והכנת שיחה בספידי בלי להתחיל אותה.
 - **שימו לב:** האפליקציה מותקנת ידנית (לא מגוגל פליי), והיא עדיין לא נבדקה על מכשיר.
