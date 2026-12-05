@@ -1,0 +1,19 @@
+{
+  "name": "aliexpress-daily-coins",
+  "description": "Open AliExpress, go to the Coins page, tap the daily check-in if it is there, and report the balance. Never buys, never redeems.",
+  "package": "com.alibaba.aliexpresshd",
+  "risk": "low: a daily check-in only. Automating the app may still break AliExpress terms; see README.",
+  "unverified": "Button texts and screens change between app versions and languages. Run step by step with read_screen first and adjust the texts.",
+  "steps": [
+    { "action": "open_app", "package": "com.alibaba.aliexpresshd", "settle_ms": 4000 },
+    { "action": "tap", "text": "Account" , "optional": true },
+    { "action": "wait_for", "text": "Coins", "timeout_ms": 8000 },
+    { "action": "tap", "text": "Coins" },
+    { "action": "wait", "ms": 3000 },
+    { "action": "tap", "text": "Check in", "optional": true },
+    { "action": "tap", "text": "Collect", "optional": true },
+    { "action": "wait", "ms": 2000 },
+    { "action": "read_texts" },
+    { "action": "home" }
+  ]
+}

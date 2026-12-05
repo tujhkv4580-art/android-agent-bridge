@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Agent Bridge</string>
+    <string name="service_label">Agent Bridge (AI actions)</string>
+    <string name="service_description">Lets your own AI agent read the screen and tap, type or scroll, only inside apps you allow. Anything that books, cancels, pays or sends needs your approval in a notification. Turn on the kill switch in the app to stop everything.</string>
+</resources>

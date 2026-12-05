@@ -1,0 +1,14 @@
+{
+  "name": "maccabi-swap-appointment",
+  "description": "Only after the user approved a specific slot in chat. Selects the slot the bot found and asks for on-phone approval before the final tap. The phone shows the exact slot in the notification.",
+  "package": "com.maccabi.maccabionline",
+  "risk": "high: changes a medical appointment. Two approvals: in chat, then on the phone.",
+  "unverified": "Texts are placeholders; build this one interactively with read_screen.",
+  "steps": [
+    { "action": "tap", "text": "{{slot_text}}" },
+    { "action": "wait", "ms": 2000 },
+    { "action": "tap", "text": "החלפת תור", "confirm": true, "reason": "Swap the appointment to {{slot_text}} / להחליף את התור ל-{{slot_text}}" },
+    { "action": "wait", "ms": 3000 },
+    { "action": "read_texts" }
+  ]
+}

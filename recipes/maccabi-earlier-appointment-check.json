@@ -1,0 +1,15 @@
+{
+  "name": "maccabi-earlier-appointment-check",
+  "description": "LOOK ONLY. Open the Maccabi app, go to my appointments, and read the screen so the bot can tell whether an earlier slot exists. The bot then asks the user in chat. A swap is a separate recipe and every booking/cancel tap needs the on-phone Approve.",
+  "package": "com.maccabi.maccabionline",
+  "risk": "medium: health data on screen. Keep the webhook private. Automating may break the app's terms.",
+  "unverified": "Package name and Hebrew button texts are placeholders; confirm them on the device with read_screen (Settings > Apps shows the package name).",
+  "steps": [
+    { "action": "open_app", "package": "com.maccabi.maccabionline", "settle_ms": 5000 },
+    { "action": "wait_for", "text": "תורים", "timeout_ms": 10000 },
+    { "action": "tap", "text": "תורים" },
+    { "action": "wait", "ms": 3000 },
+    { "action": "read_screen" },
+    { "action": "home" }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "samsung-text-call-relay",
+  "description": "During a Samsung Text call / Call screening / Live translate session that the USER started, read the on-screen transcript bubbles and send them to the bot. The bot may suggest a reply; typing it into the Text call box needs on-phone approval.",
+  "package": "com.samsung.android.incallui",
+  "risk": "Only works in languages Samsung supports for these features. Hebrew is NOT supported as of Dec 2026. Recording/transcribing calls can need the other side's consent.",
+  "unverified": "The in-call UI package and view ids differ between One UI versions. Confirm with read_screen during a test call.",
+  "steps": [
+    { "action": "read_texts" },
+    { "action": "type", "value": "{{reply_text}}", "optional": true },
+    { "action": "tap", "text": "Send", "confirm": true, "reason": "Say to caller: {{reply_text}}", "optional": true }
+  ]
+}
