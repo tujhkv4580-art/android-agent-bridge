@@ -1,7 +1,7 @@
 {
   "name": "maccabi-swap-appointment",
   "description": "Only after the user approved a specific slot in chat. Selects the slot the bot found and asks for on-phone approval before the final tap. The phone shows the exact slot in the notification.",
-  "package": "com.maccabi.maccabionline",
+  "package": "com.ideomobile.maccabi",
   "risk": "high: changes a medical appointment. Two approvals: in chat, then on the phone.",
   "unverified": "Texts are placeholders; build this one interactively with read_screen.",
   "steps": [

@@ -48,12 +48,9 @@ class MainActivity : Activity() {
         val commands = field("https://...", config.commandsUrl)
         label("Poll every N seconds (10-3600)")
         val poll = field("30", config.pollSeconds.toString())
-        label("Allowed apps (package names, comma separated; add @calls for call control)")
+        label("Allowed apps (package names, comma separated; @calls is unused: call control disabled in no-SMS build)")
         val pkgs = field("com.example.app", config.allowedPackages.joinToString(","))
-        val fwd = check("Forward incoming SMS", config.forwardSms)
-        val mask = check("Mask one-time codes (recommended)", config.maskOtp)
-        label("Forward SMS only from (comma separated, empty = all)")
-        val senders = field("", config.smsSenderAllowlist.joinToString(","))
+        label("One-time codes on screen are always masked")
 
         button("Save") {
             config.killSwitch = kill.isChecked
@@ -63,17 +60,14 @@ class MainActivity : Activity() {
             config.commandsUrl = commands.text.toString()
             config.pollSeconds = poll.text.toString().toIntOrNull() ?: 30
             config.allowedPackages = BridgeConfig.splitList(pkgs.text.toString())
-            config.forwardSms = fwd.isChecked
-            config.maskOtp = mask.isChecked
-            config.smsSenderAllowlist = BridgeConfig.splitList(senders.text.toString())
             ActionLog(this).write("settings_saved", mapOf("kill" to config.killSwitch))
             val msg = if (config.isReady() || config.killSwitch) "Saved" else "Saved, but webhook must be https and secret 16+ chars"
             Toast.makeText(this, msg, Toast.LENGTH_LONG).show()
         }
-        button("Grant SMS / notification / call permissions") {
-            val perms = mutableListOf(Manifest.permission.RECEIVE_SMS, Manifest.permission.ANSWER_PHONE_CALLS, Manifest.permission.READ_PHONE_STATE)
+        button("Grant notification permission") {
+            val perms = mutableListOf<String>()
             if (Build.VERSION.SDK_INT >= 33) perms.add(Manifest.permission.POST_NOTIFICATIONS)
-            requestPermissions(perms.toTypedArray(), 1)
+            if (perms.isNotEmpty()) requestPermissions(perms.toTypedArray(), 1)
         }
         button("Open Accessibility settings") { startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS)) }
 

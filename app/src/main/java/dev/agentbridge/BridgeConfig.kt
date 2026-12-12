@@ -19,7 +19,7 @@ class BridgeConfig(context: Context) {
 
     /** HTTPS URL that receives events (for example a Grok Bot routine webhook). */
     var webhookUrl: String
-        get() = prefs.getString(K_WEBHOOK, "") ?: ""
+        get() = prefs.getString(K_WEBHOOK, BuildConfig.DEFAULT_WEBHOOK_URL) ?: ""
         set(v) = prefs.edit().putString(K_WEBHOOK, v.trim()).apply()
 
     /** Optional extra header for the receiver's own key, e.g. "Authorization: Bearer ...". */
@@ -29,12 +29,12 @@ class BridgeConfig(context: Context) {
 
     /** Shared secret used to sign every request and verify every command (HMAC-SHA256). */
     var hmacSecret: String
-        get() = prefs.getString(K_SECRET, "") ?: ""
+        get() = prefs.getString(K_SECRET, BuildConfig.DEFAULT_SECRET) ?: ""
         set(v) = prefs.edit().putString(K_SECRET, v).apply()
 
     /** HTTPS URL the phone polls for commands. Empty = action API disabled. */
     var commandsUrl: String
-        get() = prefs.getString(K_COMMANDS, "") ?: ""
+        get() = prefs.getString(K_COMMANDS, BuildConfig.DEFAULT_COMMANDS_URL) ?: ""
         set(v) = prefs.edit().putString(K_COMMANDS, v.trim()).apply()
 
     var pollSeconds: Int
@@ -43,21 +43,8 @@ class BridgeConfig(context: Context) {
 
     /** Package names the accessibility service may read or act on. Empty = none. */
     var allowedPackages: Set<String>
-        get() = splitList(prefs.getString(K_PACKAGES, "") ?: "")
+        get() = splitList(prefs.getString(K_PACKAGES, BuildConfig.DEFAULT_ALLOWED_PACKAGES) ?: "")
         set(v) = prefs.edit().putString(K_PACKAGES, v.joinToString(",")).apply()
-
-    /** SMS senders to forward. Empty = forward every sender. */
-    var smsSenderAllowlist: Set<String>
-        get() = splitList(prefs.getString(K_SENDERS, "") ?: "")
-        set(v) = prefs.edit().putString(K_SENDERS, v.joinToString(",")).apply()
-
-    var maskOtp: Boolean
-        get() = prefs.getBoolean(K_MASK, true)
-        set(v) = prefs.edit().putBoolean(K_MASK, v).apply()
-
-    var forwardSms: Boolean
-        get() = prefs.getBoolean(K_FWD_SMS, false)
-        set(v) = prefs.edit().putBoolean(K_FWD_SMS, v).apply()
 
     fun isReady(): Boolean =
         !killSwitch && webhookUrl.startsWith("https://") && hmacSecret.length >= 16
@@ -70,9 +57,6 @@ class BridgeConfig(context: Context) {
         private const val K_COMMANDS = "commands_url"
         private const val K_POLL = "poll_seconds"
         private const val K_PACKAGES = "allowed_packages"
-        private const val K_SENDERS = "sms_senders"
-        private const val K_MASK = "mask_otp"
-        private const val K_FWD_SMS = "forward_sms"
 
         fun splitList(s: String): Set<String> =
             s.split(',', '\n').map { it.trim() }.filter { it.isNotEmpty() }.toSet()

@@ -1,6 +1,6 @@
 # Samsung in-call AI (Live Translate, Text call, Call screening) and agents
 
-Research date: **5 December 2026**. Target device: Galaxy S24 (SM-S921B).
+Research date: **5 December 2026**. Target device: Samsung Galaxy phones (One UI).
 
 ## What exists
 

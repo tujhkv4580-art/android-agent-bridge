@@ -144,8 +144,8 @@ class CommandRunner(private val service: AgentAccessibilityService) {
                 }
                 out.put("ok", false).put("error", "timeout")
             }
-            "answer_call" -> out.put("ok", CallControl.answer(service))
-            "end_call" -> out.put("ok", CallControl.end(service))
+            "answer_call" -> out.put("ok", false).put("error", "call_control_disabled")
+            "end_call" -> out.put("ok", false).put("error", "call_control_disabled")
             else -> out.put("ok", false).put("error", "unknown_action")
         }
     }

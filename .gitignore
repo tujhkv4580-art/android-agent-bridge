@@ -8,4 +8,10 @@ local.properties
 *.jks
 .env
 bridge-data/
+
+# Private build-time config and signing material: never commit
+build.properties
+**/build.properties
+secrets/
+keystore.properties
 **/__pycache__/
